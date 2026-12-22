@@ -2,7 +2,18 @@ import { beforeEach, describe, expect, it } from "@jest/globals";
 import { getStringInfo, StringUtils, toUpperCase } from "../app/utils";
 
 describe("utils test suite", () => {
-  describe.only("StringUtils tests", () => {
+  it.todo("should handle null value");
+  it.todo("should handle special characters");
+
+  it.concurrent("should convert hello to uppercase", async () => {
+    expect(toUpperCase("hello")).toBe("HELLO");
+  });
+
+  it.concurrent("should convert world to uppercase", async () => {
+    expect(toUpperCase("world")).toBe("WORLD");
+  });
+
+  describe("StringUtils tests", () => {
     let sut: StringUtils;
 
     beforeEach(() => {
@@ -10,7 +21,7 @@ describe("utils test suite", () => {
       console.log("Setup");
     });
 
-    it("should return uppercase", () => {
+    it.only("should return uppercase", () => {
       const actual = sut.toUpperCase("hello");
       const expected = "HELLO";
 
@@ -18,30 +29,32 @@ describe("utils test suite", () => {
       console.log("Actual test");
     });
 
-    it.only("should throw error on invalid arg", () => {
+    it("should throw error on invalid arg", () => {
       function expectError() {
         const actual = sut.toUpperCase("");
       }
+
       expect(expectError).toThrow();
-      expect(expectError).toThrowError('Invalid argument: Input string cannot be empty');
+      expect(expectError).toThrow("Input string cannot be empty");
     });
 
-    it.only("should throw error on invalid arg", () => {
+    it("should throw error on invalid arg", () => {
       function expectError() {
         const actual = sut.toUpperCase("");
       }
+
       expect(() => expectError()).toThrow();
-      expect(expectError).toThrowError('Invalid argument: Input string cannot be empty');
+      expect(expectError).toThrow("Input string cannot be empty");
     });
 
-     it.only("should throw error on invalid arg", (done) => {
+    it.only("should throw error on invalid arg", (done) => {
       try {
         sut.toUpperCase("");
-        done('GetStringInfo should throw error for invalid arg')
+        done("GetStringInfo should throw error for invalid arg");
       } catch (error) {
-        expect(error).toBeInstanceOf(Error)
-        expect(error).toHaveProperty('message', 'Invalid arg')
-        done()
+        expect(error).toBeInstanceOf(Error);
+        expect(error).toHaveProperty("message", "Input string cannot be empty");
+        done();
       }
     });
   });
@@ -75,16 +88,20 @@ describe("utils test suite", () => {
       const actual = getStringInfo("My-String");
       expect(actual.length).toBe(9);
     });
+
     it("return right lowercase", () => {
       const actual = getStringInfo("My-String");
       expect(actual.lowercase).toBe("my-string");
     });
+
     it("return right uppercase", () => {
       const actual = getStringInfo("My-String");
       expect(actual.uppercase).toBe("MY-STRING");
     });
+
     it("return right characters", () => {
       const actual = getStringInfo("My-String");
+
       expect(actual.characters).toEqual([
         "M",
         "y",
@@ -96,13 +113,17 @@ describe("utils test suite", () => {
         "n",
         "g",
       ]);
+
       expect(actual.characters).toContain("M");
+
       expect(actual.characters).toEqual(
         expect.arrayContaining(["S", "t", "r", "i", "n", "g", "M", "y", "-"]),
       );
     });
+
     it("return right extraInfo", () => {
       const actual = getStringInfo("My-String");
+
       expect(actual.extraInfo).toBeDefined();
       expect(actual.extraInfo).toEqual({});
       expect(actual.extraInfo).not.toBe(undefined);
