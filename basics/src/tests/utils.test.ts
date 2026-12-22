@@ -1,7 +1,51 @@
-import { describe, expect, it } from "@jest/globals";
-import { getStringInfo, toUpperCase } from "../app/utils";
+import { beforeEach, describe, expect, it } from "@jest/globals";
+import { getStringInfo, StringUtils, toUpperCase } from "../app/utils";
 
 describe("utils test suite", () => {
+  describe.only("StringUtils tests", () => {
+    let sut: StringUtils;
+
+    beforeEach(() => {
+      sut = new StringUtils();
+      console.log("Setup");
+    });
+
+    it("should return uppercase", () => {
+      const actual = sut.toUpperCase("hello");
+      const expected = "HELLO";
+
+      expect(actual).toBe(expected);
+      console.log("Actual test");
+    });
+
+    it.only("should throw error on invalid arg", () => {
+      function expectError() {
+        const actual = sut.toUpperCase("");
+      }
+      expect(expectError).toThrow();
+      expect(expectError).toThrowError('Invalid argument: Input string cannot be empty');
+    });
+
+    it.only("should throw error on invalid arg", () => {
+      function expectError() {
+        const actual = sut.toUpperCase("");
+      }
+      expect(() => expectError()).toThrow();
+      expect(expectError).toThrowError('Invalid argument: Input string cannot be empty');
+    });
+
+     it.only("should throw error on invalid arg", (done) => {
+      try {
+        sut.toUpperCase("");
+        done('GetStringInfo should throw error for invalid arg')
+      } catch (error) {
+        expect(error).toBeInstanceOf(Error)
+        expect(error).toHaveProperty('message', 'Invalid arg')
+        done()
+      }
+    });
+  });
+
   // test("should return uppercase", () => {
   it("should return uppercase", () => {
     // Arrange

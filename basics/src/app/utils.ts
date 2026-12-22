@@ -1,3 +1,12 @@
+export class StringUtils {
+  public toUpperCase(str: string): string {
+    if (!str) {
+      throw new Error("Input string cannot be empty");
+    }
+    return toUpperCase(str);
+  }
+}
+
 export function toUpperCase(str: string): string {
   return str.toUpperCase();
 }
